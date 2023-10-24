@@ -7,7 +7,7 @@ export class TestApi extends ApiBase {
       baseUrl: "recommendations.get",
       appType: "desktop",
       apiKey: "REMOVED",
-      count: 5,
+      count: 10,
       listProperty: "list",
       typeProperty: "origin",
     });
