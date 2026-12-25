@@ -15,6 +15,12 @@ app.get("/api/config", (req, res) => {
   });
 });
 
+const withApiKey = (path) => {
+  const separator = path.includes("?") ? "&" : "?";
+  const apiKey = encodeURIComponent(process.env.API_KEY);
+  return `${path}${separator}app.apikey=${apiKey}`;
+};
+
 let proxyConfig = {};
 
 switch (process.env.API_NAME) {
@@ -22,10 +28,7 @@ switch (process.env.API_NAME) {
     proxyConfig = {
       target: "https://api.taboola.com",
       changeOrigin: true,
-      pathRewrite: {
-        "^/api/taboola-templates/recommendations.get":
-          "/1.0/json/taboola-templates/recommendations.get",
-      },
+      pathRewrite: (path) => withApiKey(path.replace(/^\/api/, "/1.0/json")),
     };
     break;
 }

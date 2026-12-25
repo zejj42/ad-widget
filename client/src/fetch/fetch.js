@@ -14,10 +14,9 @@ const fetchRecommendationsConfig = {
   },
 };
 const getUrlParams = (apiInstance, publisherTotalRecs) => {
-  const { appType, apiKey, count } = apiInstance;
+  const { appType, count } = apiInstance;
   return {
     "app.type": appType,
-    "app.apikey": apiKey,
     count: publisherTotalRecs || count,
     "source.type": "video",
     "source.id": "demo",

@@ -61,7 +61,13 @@ AD-WIDGET is a flexible and dynamic recommendations widget designed to seamlessl
    npm install
    ```
 
-3. Run the server:
+3. Create a `.env` file and set `API_KEY` to your Taboola API key:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Run the server:
 
    ```bash
    node server.js
@@ -112,4 +118,4 @@ The project is built with a strong foundation of extensive unit tests to ensure 
 
 ## Note on Configuration Files
 
-For the purposes of this assignment and to facilitate ease of setup, the .env file within the server directory has been uploaded to GitHub. It's important to understand that in a professional or real-world environment, sensitive configuration files like .env should never be committed to public repositories for security reasons.
+The server reads its settings from `server/.env`, which is ignored by Git. It adds the API key to each request it forwards, so the key is not part of the client code.

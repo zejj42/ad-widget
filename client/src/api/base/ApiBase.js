@@ -5,7 +5,6 @@ class ApiBase {
     this.name = config.name;
     this.baseUrl = config.baseUrl;
     this.appType = config.appType;
-    this.apiKey = config.apiKey;
     this.count = config.count;
     this.listProperty = config.listProperty;
     this.typeProperty = config.typeProperty;
